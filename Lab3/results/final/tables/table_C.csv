@@ -1,0 +1,13 @@
+scenario,protocol,policy,alpha,reservation,K,P,makespan,avg_wait,deadline_met_share,jain_index,messages_total,retry_rounds,offer_resource_rejections,reservation_conflicting_candidates,reservation_deferred_rounds,reservation_alternatives
+contention,central,static,n/a,off,5,4,67,30.0,0.5,0.806993,194,16,5,0,0,0
+contention,central,static,n/a,on,5,4,70,31.75,0.5,0.791943,216,20,0,6,6,0
+contention,central,static,n/a,off,100,4,60,25.0,0.5,0.790674,212,18,6,0,0,0
+contention,central,static,n/a,on,100,4,66,28.0,0.5,0.762195,248,24,0,6,6,0
+contention,central,static,n/a,off,100,1,62,25.5,0.5,0.786625,160,13,0,0,0,0
+contention,central,static,n/a,on,100,1,62,25.5,0.5,0.786625,160,13,0,0,0,0
+contention,cnp,static,n/a,off,5,4,67,30.0,0.5,0.806993,194,16,5,0,0,0
+contention,cnp,static,n/a,on,5,4,70,31.75,0.5,0.791943,216,20,0,6,6,0
+contention,cnp,static,n/a,off,100,4,60,25.0,0.5,0.790674,212,18,6,0,0,0
+contention,cnp,static,n/a,on,100,4,66,28.0,0.5,0.762195,248,24,0,6,6,0
+contention,cnp,static,n/a,off,100,1,62,25.5,0.5,0.786625,160,13,0,0,0,0
+contention,cnp,static,n/a,on,100,1,62,25.5,0.5,0.786625,160,13,0,0,0,0

@@ -1,0 +1,5 @@
+id,priority,cpu,ram,duration,arrival,deadline,worker,status,started_at,finished_at,wait,deadline_met,starts,completions,deliveries
+1,2,9,12,12,0,42,W3,COMPLETED,4,16,4,True,1,1,1
+2,2,9,12,12,0,42,W3,COMPLETED,18,30,18,True,1,1,1
+3,2,9,12,12,0,42,W3,COMPLETED,32,44,32,False,1,1,1
+4,2,9,12,12,0,42,W3,COMPLETED,46,58,46,False,1,1,1

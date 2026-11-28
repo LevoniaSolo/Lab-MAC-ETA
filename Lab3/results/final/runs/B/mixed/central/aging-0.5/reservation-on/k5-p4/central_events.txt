@@ -1,0 +1,627 @@
+t=001 TASK 1 ARRIVE
+t=001 TASK 2 ARRIVE
+t=001 TASK 3 ARRIVE
+t=001 ROUND_STARTED task=3 priority=3 wait=1 effective_priority=3.5
+t=001 ROUND_STARTED task=2 priority=2 wait=1 effective_priority=2.5
+t=001 ROUND_STARTED task=1 priority=1 wait=1 effective_priority=1.5
+t=003 TASK 4 ARRIVE
+t=003 TASK 5 ARRIVE
+t=003 ROUND_STARTED task=5 priority=2 wait=1 effective_priority=2.5
+t=004 TASK 6 ARRIVE
+t=004 STATUS_INSUFFICIENT task=3 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=004 STATUS_INSUFFICIENT task=3 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=005 STATUS_INSUFFICIENT task=3 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=005 RESERVATION_CREATED attempt=1 task=3 worker=W3 cpu=9 ram=12 snapshot=16
+t=006 STATUS_INSUFFICIENT task=2 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=007 TASK 3 START on W3 (CPU=9, RAM=12)
+t=007 TASK 7 ARRIVE
+t=007 TASK 8 ARRIVE
+t=007 TASK 9 ARRIVE
+t=007 STATUS_INSUFFICIENT task=2 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=007 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=007 RESERVATION_EXCLUDED task=2 worker=W3 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=20 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=007 RESERVATION_ALTERNATIVE task=2 worker=W2 instead_of=W3
+t=007 RESERVATION_CREATED attempt=2 task=2 worker=W2 cpu=7 ram=10 snapshot=19
+t=008 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=008 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=008 TASK 10 ARRIVE
+t=008 RESERVATION_EXCLUDED task=1 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=32 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=008 RETRY_SCHEDULED task=1 reason=reservation_conflict eligible_at=10
+t=008 ROUND_STARTED task=6 priority=3 wait=6 effective_priority=6
+t=009 TASK 2 START on W2 (CPU=7, RAM=10)
+t=009 TASK 11 ARRIVE
+t=009 TASK 12 ARRIVE
+t=010 STATUS_INSUFFICIENT task=5 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=010 STATUS_INSUFFICIENT task=5 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=010 RESERVATION_EXCLUDED task=5 worker=W3 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=42 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=010 RESERVATION_EXCLUDED task=5 worker=W2 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=41 free_cpu=8 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=010 RETRY_SCHEDULED task=5 reason=reservation_conflict eligible_at=12
+t=010 RETRY_STARTED task=1 priority=1 wait=10 effective_priority=6
+t=011 RESERVATION_CONFIRMED attempt=1 task=3 worker=W3 snapshot=46
+t=011 RESERVATION_RELEASED attempt=1 task=3 worker=W3 snapshot=46 reason=accounted_for_by_snapshot
+t=011 ROUND_STARTED task=9 priority=3 wait=7 effective_priority=6.5
+t=012 TASK 13 ARRIVE
+t=012 TASK 14 ARRIVE
+t=012 TASK 15 ARRIVE
+t=013 TASK 3 COMPLETE on W3
+t=013 RESERVATION_CONFIRMED attempt=2 task=2 worker=W2 snapshot=52
+t=013 RESERVATION_RELEASED attempt=2 task=2 worker=W2 snapshot=52 reason=accounted_for_by_snapshot
+t=013 RETRY_STARTED task=5 priority=2 wait=11 effective_priority=7.5
+t=014 TASK 16 ARRIVE
+t=014 TASK 17 ARRIVE
+t=014 TASK 18 ARRIVE
+t=015 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=015 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=015 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=12 next=collect_responses
+t=016 TASK 2 COMPLETE on W2
+t=016 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=016 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=016 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=016 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=016 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=18
+t=016 ROUND_STARTED task=4 priority=1 wait=14 effective_priority=8
+t=017 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=017 STATUS_INSUFFICIENT task=9 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=017 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=19
+t=017 ROUND_STARTED task=8 priority=2 wait=13 effective_priority=8.5
+t=018 STATUS_INSUFFICIENT task=9 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=018 STATUS_INSUFFICIENT task=9 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=018 RESERVATION_CREATED attempt=3 task=9 worker=W3 cpu=9 ram=12 snapshot=80
+t=019 STATUS_INSUFFICIENT task=5 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=019 STATUS_INSUFFICIENT task=5 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=020 STATUS_INSUFFICIENT task=5 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=020 RESERVATION_EXCLUDED task=5 worker=W3 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=89 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=020 RETRY_SCHEDULED task=5 reason=reservation_conflict eligible_at=22
+t=020 RETRY_STARTED task=6 priority=3 wait=18 effective_priority=12
+t=021 TASK 9 START on W3 (CPU=9, RAM=12)
+t=021 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=021 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=022 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=022 STATUS_INSUFFICIENT task=8 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=022 RESERVATION_EXCLUDED task=4 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=98 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=022 RETRY_SCHEDULED task=4 reason=reservation_conflict eligible_at=24
+t=022 RETRY_STARTED task=1 priority=1 wait=22 effective_priority=12
+t=024 STATUS_INSUFFICIENT task=8 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=024 RESERVATION_CONFIRMED attempt=3 task=9 worker=W3 snapshot=109
+t=024 RESERVATION_RELEASED attempt=3 task=9 worker=W3 snapshot=109 reason=accounted_for_by_snapshot
+t=024 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=024 RESERVATION_EXCLUDED task=8 worker=W3 reason=newer_snapshot required_cpu=7 required_ram=10 snapshot=109 free_cpu=3 free_ram=4 reserved_cpu=0 reserved_ram=0
+t=024 RESERVATION_ALTERNATIVE task=8 worker=W2 instead_of=W3
+t=024 RESERVATION_CREATED attempt=4 task=8 worker=W2 cpu=7 ram=10 snapshot=104
+t=024 RETRY_STARTED task=5 priority=2 wait=22 effective_priority=13
+t=025 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=025 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=12 next=collect_responses
+t=026 TASK 8 START on W2 (CPU=7, RAM=10)
+t=026 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=026 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=026 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=026 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=28
+t=026 RETRY_STARTED task=4 priority=1 wait=24 effective_priority=13
+t=027 TASK 9 COMPLETE on W3
+t=027 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=027 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=027 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=29
+t=027 ROUND_STARTED task=12 priority=3 wait=21 effective_priority=13.5
+t=028 RESERVATION_CONFIRMED attempt=4 task=8 worker=W2 snapshot=131
+t=028 RESERVATION_RELEASED attempt=4 task=8 worker=W2 snapshot=131 reason=accounted_for_by_snapshot
+t=028 STATUS_INSUFFICIENT task=5 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=028 RETRY_STARTED task=6 priority=3 wait=26 effective_priority=16
+t=029 STATUS_INSUFFICIENT task=5 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=030 STATUS_INSUFFICIENT task=5 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=030 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=030 RESERVATION_CREATED attempt=5 task=5 worker=W3 cpu=7 ram=10 snapshot=138
+t=031 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=032 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=032 STATUS_INSUFFICIENT task=12 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=032 STATUS_INSUFFICIENT task=12 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=032 RESERVATION_EXCLUDED task=4 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=154 free_cpu=12 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=032 RETRY_SCHEDULED task=4 reason=reservation_conflict eligible_at=34
+t=032 RETRY_STARTED task=1 priority=1 wait=32 effective_priority=17
+t=033 TASK 8 COMPLETE on W2
+t=033 TASK 5 START on W3 (CPU=7, RAM=10)
+t=033 STATUS_INSUFFICIENT task=12 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=033 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=033 RESERVATION_EXCLUDED task=12 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=154 free_cpu=12 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=033 RETRY_SCHEDULED task=12 reason=reservation_conflict eligible_at=35
+t=033 ROUND_STARTED task=7 priority=1 wait=29 effective_priority=15.5
+t=034 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=034 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=034 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=163 free_cpu=12 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=034 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=36
+t=034 RETRY_STARTED task=4 priority=1 wait=32 effective_priority=17
+t=035 RESERVATION_CONFIRMED attempt=5 task=5 worker=W3 snapshot=167
+t=035 RESERVATION_RELEASED attempt=5 task=5 worker=W3 snapshot=167 reason=accounted_for_by_snapshot
+t=035 RETRY_STARTED task=12 priority=3 wait=29 effective_priority=17.5
+t=036 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=036 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=037 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=037 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=037 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=39
+t=037 RETRY_STARTED task=6 priority=3 wait=35 effective_priority=20.5
+t=038 STATUS_INSUFFICIENT task=7 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=038 STATUS_INSUFFICIENT task=7 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=038 STATUS_INSUFFICIENT task=7 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=039 STATUS_INSUFFICIENT task=7 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=039 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=039 RETRY_SCHEDULED task=7 reason=no_feasible_worker eligible_at=41
+t=039 RETRY_STARTED task=1 priority=1 wait=39 effective_priority=20.5
+t=040 TASK 5 COMPLETE on W3
+t=040 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=040 STATUS_INSUFFICIENT task=4 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=040 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=040 RETRY_SCHEDULED task=4 reason=no_feasible_worker eligible_at=42
+t=040 ROUND_STARTED task=11 priority=2 wait=34 effective_priority=19
+t=041 STATUS_INSUFFICIENT task=12 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=041 STATUS_INSUFFICIENT task=12 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=042 STATUS_INSUFFICIENT task=12 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=042 RESERVATION_CREATED attempt=6 task=12 worker=W3 cpu=9 ram=12 snapshot=202
+t=043 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=043 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=044 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=044 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=044 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=208 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=044 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=46
+t=044 RETRY_STARTED task=4 priority=1 wait=42 effective_priority=22
+t=045 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=046 TASK 12 START on W3 (CPU=9, RAM=12)
+t=046 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=046 STATUS_INSUFFICIENT task=11 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=046 RESERVATION_EXCLUDED task=1 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=217 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=046 RETRY_SCHEDULED task=1 reason=reservation_conflict eligible_at=48
+t=046 RETRY_STARTED task=6 priority=3 wait=44 effective_priority=25
+t=047 STATUS_INSUFFICIENT task=11 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=047 RESERVATION_EXCLUDED task=11 worker=W3 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=224 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=047 RESERVATION_ALTERNATIVE task=11 worker=W2 instead_of=W3
+t=047 RESERVATION_CREATED attempt=7 task=11 worker=W2 cpu=7 ram=10 snapshot=223
+t=048 RESERVATION_CONFIRMED attempt=6 task=12 worker=W3 snapshot=231
+t=048 RESERVATION_RELEASED attempt=6 task=12 worker=W3 snapshot=231 reason=accounted_for_by_snapshot
+t=048 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=048 RETRY_STARTED task=1 priority=1 wait=48 effective_priority=25
+t=049 TASK 11 START on W2 (CPU=7, RAM=10)
+t=049 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=049 STATUS_INSUFFICIENT task=4 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=050 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=050 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=050 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=050 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=12 next=collect_responses
+t=050 RETRY_SCHEDULED task=4 reason=no_feasible_worker eligible_at=52
+t=050 RETRY_STARTED task=7 priority=1 wait=46 effective_priority=24
+t=051 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=051 RESERVATION_CONFIRMED attempt=7 task=11 worker=W2 snapshot=248
+t=051 RESERVATION_RELEASED attempt=7 task=11 worker=W2 snapshot=248 reason=accounted_for_by_snapshot
+t=051 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=53
+t=051 ROUND_STARTED task=15 priority=3 wait=43 effective_priority=24.5
+t=051 ROUND_STARTED task=10 priority=1 wait=45 effective_priority=23.5
+t=052 TASK 12 COMPLETE on W3
+t=052 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=052 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=053 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=053 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=053 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=55
+t=053 RETRY_STARTED task=6 priority=3 wait=51 effective_priority=28.5
+t=054 STATUS_INSUFFICIENT task=7 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=054 STATUS_INSUFFICIENT task=7 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=055 STATUS_INSUFFICIENT task=7 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=055 RESERVATION_CREATED attempt=8 task=7 worker=W3 cpu=9 ram=10 snapshot=264
+t=056 TASK 11 COMPLETE on W2
+t=056 STATUS_INSUFFICIENT task=15 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=056 STATUS_INSUFFICIENT task=15 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=057 STATUS_INSUFFICIENT task=15 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=057 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=057 RESERVATION_EXCLUDED task=15 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=273 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=057 RETRY_SCHEDULED task=15 reason=reservation_conflict eligible_at=59
+t=057 RETRY_STARTED task=1 priority=1 wait=57 effective_priority=29.5
+t=058 TASK 7 START on W3 (CPU=9, RAM=10)
+t=058 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=059 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=059 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=059 RESERVATION_EXCLUDED task=10 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=283 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=059 RETRY_SCHEDULED task=10 reason=reservation_conflict eligible_at=61
+t=059 RETRY_STARTED task=4 priority=1 wait=57 effective_priority=29.5
+t=060 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=060 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=060 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=289 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=060 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=62
+t=060 RETRY_STARTED task=15 priority=3 wait=52 effective_priority=29
+t=061 RESERVATION_CONFIRMED attempt=8 task=7 worker=W3 snapshot=294
+t=061 RESERVATION_RELEASED attempt=8 task=7 worker=W3 snapshot=294 reason=accounted_for_by_snapshot
+t=061 RETRY_STARTED task=10 priority=1 wait=55 effective_priority=28.5
+t=062 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=062 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=062 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=063 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=063 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=063 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=65
+t=063 RETRY_STARTED task=6 priority=3 wait=61 effective_priority=33.5
+t=064 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=064 STATUS_INSUFFICIENT task=4 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=064 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=064 RETRY_SCHEDULED task=4 reason=no_feasible_worker eligible_at=66
+t=064 ROUND_STARTED task=14 priority=2 wait=56 effective_priority=30
+t=065 STATUS_INSUFFICIENT task=15 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=065 STATUS_INSUFFICIENT task=15 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=066 STATUS_INSUFFICIENT task=15 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=066 STATUS_INSUFFICIENT task=15 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=066 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=066 RETRY_SCHEDULED task=15 reason=no_feasible_worker eligible_at=68
+t=066 RETRY_STARTED task=1 priority=1 wait=66 effective_priority=34
+t=067 TASK 7 COMPLETE on W3
+t=067 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=067 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=068 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=068 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=068 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=068 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=70
+t=068 RETRY_STARTED task=4 priority=1 wait=66 effective_priority=34
+t=069 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=070 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=070 STATUS_INSUFFICIENT task=14 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=070 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=72
+t=070 RETRY_STARTED task=15 priority=3 wait=62 effective_priority=34
+t=071 STATUS_INSUFFICIENT task=14 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=071 RESERVATION_CREATED attempt=9 task=14 worker=W3 cpu=7 ram=10 snapshot=344
+t=072 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=072 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=073 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=073 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=073 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=073 RESERVATION_EXCLUDED task=1 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=353 free_cpu=12 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=073 RETRY_SCHEDULED task=1 reason=reservation_conflict eligible_at=75
+t=073 RETRY_STARTED task=6 priority=3 wait=71 effective_priority=38.5
+t=074 TASK 14 START on W3 (CPU=7, RAM=10)
+t=074 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=074 STATUS_INSUFFICIENT task=15 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=074 RESERVATION_EXCLUDED task=4 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=359 free_cpu=12 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=074 RETRY_SCHEDULED task=4 reason=reservation_conflict eligible_at=76
+t=074 RETRY_STARTED task=10 priority=1 wait=68 effective_priority=35
+t=075 STATUS_INSUFFICIENT task=15 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=076 STATUS_INSUFFICIENT task=15 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=076 RESERVATION_CONFIRMED attempt=9 task=14 worker=W3 snapshot=372
+t=076 RESERVATION_RELEASED attempt=9 task=14 worker=W3 snapshot=372 reason=accounted_for_by_snapshot
+t=076 RESERVATION_EXCLUDED task=15 worker=W3 reason=newer_snapshot required_cpu=9 required_ram=12 snapshot=372 free_cpu=5 free_ram=6 reserved_cpu=0 reserved_ram=0
+t=076 RETRY_SCHEDULED task=15 reason=reservation_conflict eligible_at=78
+t=076 RETRY_STARTED task=1 priority=1 wait=76 effective_priority=39
+t=076 RETRY_STARTED task=4 priority=1 wait=74 effective_priority=38
+t=077 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=077 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=078 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=078 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=078 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=078 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=80
+t=078 RETRY_STARTED task=15 priority=3 wait=70 effective_priority=38
+t=079 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=079 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=080 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=080 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=080 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=080 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=82
+t=080 RETRY_STARTED task=6 priority=3 wait=78 effective_priority=42
+t=081 TASK 14 COMPLETE on W3
+t=081 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=081 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=081 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=83
+t=081 ROUND_STARTED task=18 priority=3 wait=71 effective_priority=38.5
+t=082 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=082 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=082 STATUS_INSUFFICIENT task=4 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=083 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=083 RETRY_SCHEDULED task=4 reason=no_feasible_worker eligible_at=85
+t=083 RETRY_STARTED task=1 priority=1 wait=83 effective_priority=42.5
+t=084 STATUS_INSUFFICIENT task=15 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=084 STATUS_INSUFFICIENT task=15 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=085 STATUS_INSUFFICIENT task=15 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=085 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=085 RESERVATION_CREATED attempt=10 task=15 worker=W3 cpu=9 ram=12 snapshot=413
+t=086 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=086 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=086 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=422 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=086 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=88
+t=086 RETRY_STARTED task=4 priority=1 wait=84 effective_priority=43
+t=087 STATUS_INSUFFICIENT task=18 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=087 STATUS_INSUFFICIENT task=18 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=088 TASK 15 START on W3 (CPU=9, RAM=12)
+t=088 STATUS_INSUFFICIENT task=18 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=088 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=088 RESERVATION_EXCLUDED task=18 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=428 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=088 RETRY_SCHEDULED task=18 reason=reservation_conflict eligible_at=90
+t=088 RETRY_STARTED task=6 priority=3 wait=86 effective_priority=46
+t=089 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=090 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=090 RESERVATION_CONFIRMED attempt=10 task=15 worker=W3 snapshot=442
+t=090 RESERVATION_RELEASED attempt=10 task=15 worker=W3 snapshot=442 reason=accounted_for_by_snapshot
+t=090 RESERVATION_EXCLUDED task=1 worker=W3 reason=newer_snapshot required_cpu=9 required_ram=10 snapshot=442 free_cpu=3 free_ram=4 reserved_cpu=0 reserved_ram=0
+t=090 RETRY_SCHEDULED task=1 reason=reservation_conflict eligible_at=92
+t=090 RETRY_STARTED task=10 priority=1 wait=84 effective_priority=43
+t=090 RETRY_STARTED task=18 priority=3 wait=80 effective_priority=43
+t=091 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=091 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=092 STATUS_INSUFFICIENT task=4 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=092 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=092 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=092 RETRY_SCHEDULED task=4 reason=no_feasible_worker eligible_at=94
+t=092 RETRY_STARTED task=1 priority=1 wait=92 effective_priority=47
+t=093 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=093 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=12 next=collect_responses
+t=094 TASK 15 COMPLETE on W3
+t=094 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=094 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=094 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=094 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=96
+t=094 RETRY_STARTED task=4 priority=1 wait=92 effective_priority=47
+t=095 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=095 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=095 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=97
+t=095 ROUND_STARTED task=13 priority=1 wait=87 effective_priority=44.5
+t=096 STATUS_INSUFFICIENT task=18 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=096 STATUS_INSUFFICIENT task=18 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=097 STATUS_INSUFFICIENT task=18 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=097 RESERVATION_CREATED attempt=11 task=18 worker=W3 cpu=9 ram=12 snapshot=474
+t=098 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=098 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=099 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=099 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=099 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=099 RESERVATION_EXCLUDED task=1 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=483 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=099 RETRY_SCHEDULED task=1 reason=reservation_conflict eligible_at=101
+t=099 RETRY_STARTED task=6 priority=3 wait=97 effective_priority=51.5
+t=100 TASK 18 START on W3 (CPU=9, RAM=12)
+t=100 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=100 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=100 RESERVATION_EXCLUDED task=4 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=489 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=12
+t=100 RETRY_SCHEDULED task=4 reason=reservation_conflict eligible_at=102
+t=100 RETRY_STARTED task=10 priority=1 wait=94 effective_priority=48
+t=101 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=102 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=102 RESERVATION_CONFIRMED attempt=11 task=18 worker=W3 snapshot=502
+t=102 RESERVATION_RELEASED attempt=11 task=18 worker=W3 snapshot=502 reason=accounted_for_by_snapshot
+t=102 RESERVATION_EXCLUDED task=13 worker=W3 reason=newer_snapshot required_cpu=9 required_ram=10 snapshot=502 free_cpu=3 free_ram=4 reserved_cpu=0 reserved_ram=0
+t=102 RETRY_SCHEDULED task=13 reason=reservation_conflict eligible_at=104
+t=102 RETRY_STARTED task=1 priority=1 wait=102 effective_priority=52
+t=102 RETRY_STARTED task=4 priority=1 wait=100 effective_priority=51
+t=103 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=103 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=104 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=12 next=collect_responses
+t=104 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=104 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=104 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=106
+t=104 RETRY_STARTED task=13 priority=1 wait=96 effective_priority=49
+t=105 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=105 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=106 TASK 18 COMPLETE on W3
+t=106 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=106 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=106 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=106 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=108
+t=106 RETRY_STARTED task=6 priority=3 wait=104 effective_priority=55
+t=107 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=107 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=107 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=109
+t=107 ROUND_STARTED task=17 priority=2 wait=97 effective_priority=50.5
+t=108 STATUS_INSUFFICIENT task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=108 STATUS_INSUFFICIENT task=4 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=109 STATUS_INSUFFICIENT task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=109 RESERVATION_CREATED attempt=12 task=4 worker=W3 cpu=9 ram=10 snapshot=534
+t=110 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=110 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=111 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=111 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=111 RESERVATION_EXCLUDED task=13 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=543 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=111 RETRY_SCHEDULED task=13 reason=reservation_conflict eligible_at=113
+t=111 RETRY_STARTED task=1 priority=1 wait=111 effective_priority=56.5
+t=112 TASK 4 START on W3 (CPU=9, RAM=10)
+t=112 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=112 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=112 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=552 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=112 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=114
+t=112 RETRY_STARTED task=10 priority=1 wait=106 effective_priority=54
+t=113 STATUS_INSUFFICIENT task=17 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=114 STATUS_INSUFFICIENT task=17 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=114 RESERVATION_CONFIRMED attempt=12 task=4 worker=W3 snapshot=563
+t=114 RESERVATION_RELEASED attempt=12 task=4 worker=W3 snapshot=563 reason=accounted_for_by_snapshot
+t=114 RESERVATION_EXCLUDED task=17 worker=W3 reason=newer_snapshot required_cpu=7 required_ram=10 snapshot=563 free_cpu=3 free_ram=6 reserved_cpu=0 reserved_ram=0
+t=114 RESERVATION_ALTERNATIVE task=17 worker=W2 instead_of=W3
+t=114 RESERVATION_CREATED attempt=13 task=17 worker=W2 cpu=7 ram=10 snapshot=557
+t=114 RETRY_STARTED task=6 priority=3 wait=112 effective_priority=59
+t=115 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=116 TASK 17 START on W2 (CPU=7, RAM=10)
+t=116 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=116 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=116 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=116 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=118
+t=116 RETRY_STARTED task=13 priority=1 wait=108 effective_priority=55
+t=117 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=117 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=118 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=118 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=118 RESERVATION_CONFIRMED attempt=13 task=17 worker=W2 snapshot=583
+t=118 RESERVATION_RELEASED attempt=13 task=17 worker=W2 snapshot=583 reason=accounted_for_by_snapshot
+t=118 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=120
+t=118 RETRY_STARTED task=1 priority=1 wait=118 effective_priority=60
+t=118 ROUND_STARTED task=16 priority=1 wait=108 effective_priority=55
+t=119 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=120 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=120 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=120 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=120 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=122
+t=120 RETRY_STARTED task=10 priority=1 wait=114 effective_priority=58
+t=121 TASK 4 COMPLETE on W3
+t=121 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=121 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=122 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=122 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=122 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=122 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=124
+t=122 RETRY_STARTED task=6 priority=3 wait=120 effective_priority=63
+t=123 TASK 17 COMPLETE on W2
+t=123 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=123 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=124 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=124 STATUS_INSUFFICIENT task=16 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=124 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=126
+t=124 RETRY_STARTED task=13 priority=1 wait=116 effective_priority=59
+t=125 STATUS_INSUFFICIENT task=16 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=126 STATUS_INSUFFICIENT task=16 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=126 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=126 RESERVATION_CREATED attempt=14 task=16 worker=W3 cpu=9 ram=10 snapshot=615
+t=127 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=128 TASK 16 START on W3 (CPU=9, RAM=10)
+t=128 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=128 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=128 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=128 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=128 RESERVATION_EXCLUDED task=10 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=631 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=128 RETRY_SCHEDULED task=10 reason=reservation_conflict eligible_at=130
+t=128 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=631 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=128 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=130
+t=128 RETRY_STARTED task=1 priority=1 wait=128 effective_priority=65
+t=129 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=129 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=130 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=130 RESERVATION_CONFIRMED attempt=14 task=16 worker=W3 snapshot=645
+t=130 RESERVATION_RELEASED attempt=14 task=16 worker=W3 snapshot=645 reason=accounted_for_by_snapshot
+t=130 RESERVATION_EXCLUDED task=13 worker=W3 reason=newer_snapshot required_cpu=9 required_ram=10 snapshot=645 free_cpu=3 free_ram=6 reserved_cpu=0 reserved_ram=0
+t=130 RETRY_SCHEDULED task=13 reason=reservation_conflict eligible_at=132
+t=130 RETRY_STARTED task=6 priority=3 wait=128 effective_priority=67
+t=130 RETRY_STARTED task=10 priority=1 wait=124 effective_priority=63
+t=131 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=131 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=132 STATUS_INSUFFICIENT task=1 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=132 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=132 RETRY_SCHEDULED task=1 reason=no_feasible_worker eligible_at=134
+t=132 RETRY_STARTED task=13 priority=1 wait=124 effective_priority=63
+t=133 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=133 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=134 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=134 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=134 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=134 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=136
+t=134 RETRY_STARTED task=1 priority=1 wait=134 effective_priority=68
+t=135 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=135 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=136 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=136 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=136 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=136 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=138
+t=136 RETRY_STARTED task=6 priority=3 wait=134 effective_priority=70
+t=137 TASK 16 COMPLETE on W3
+t=137 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=137 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=137 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=139
+t=138 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=138 STATUS_INSUFFICIENT task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=138 RETRY_STARTED task=10 priority=1 wait=132 effective_priority=67
+t=139 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=139 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=139 RESERVATION_CREATED attempt=15 task=1 worker=W3 cpu=9 ram=10 snapshot=686
+t=139 RETRY_STARTED task=13 priority=1 wait=131 effective_priority=66.5
+t=140 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=140 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=140 RESERVATION_EXCLUDED task=6 worker=W3 reason=pending_reservations required_cpu=9 required_ram=12 snapshot=693 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=140 RETRY_SCHEDULED task=6 reason=reservation_conflict eligible_at=142
+t=141 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=141 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=142 TASK 1 START on W3 (CPU=9, RAM=10)
+t=142 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=142 RESERVATION_EXCLUDED task=10 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=703 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=142 RETRY_SCHEDULED task=10 reason=reservation_conflict eligible_at=144
+t=142 RETRY_STARTED task=6 priority=3 wait=140 effective_priority=73
+t=143 RESERVATION_CONFIRMED attempt=15 task=1 worker=W3 snapshot=708
+t=143 RESERVATION_RELEASED attempt=15 task=1 worker=W3 snapshot=708 reason=accounted_for_by_snapshot
+t=144 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=144 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=144 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=144 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=144 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=144 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=146
+t=144 RETRY_STARTED task=10 priority=1 wait=138 effective_priority=70
+t=145 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=145 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=146 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=146 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=148
+t=146 RETRY_STARTED task=13 priority=1 wait=138 effective_priority=70
+t=147 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=147 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=147 STATUS_INSUFFICIENT task=10 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=148 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=148 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=148 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=148 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=148 RETRY_SCHEDULED task=10 reason=no_feasible_worker eligible_at=150
+t=148 RETRY_STARTED task=6 priority=3 wait=146 effective_priority=76
+t=149 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=149 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=151
+t=150 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=150 RETRY_STARTED task=10 priority=1 wait=144 effective_priority=73
+t=151 TASK 1 COMPLETE on W3
+t=151 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=151 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=151 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=151 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=153
+t=151 RETRY_STARTED task=13 priority=1 wait=143 effective_priority=72.5
+t=152 STATUS_INSUFFICIENT task=10 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=152 STATUS_INSUFFICIENT task=10 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=153 STATUS_INSUFFICIENT task=10 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=153 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=153 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=153 RESERVATION_CREATED attempt=16 task=10 worker=W3 cpu=9 ram=10 snapshot=755
+t=153 RETRY_STARTED task=6 priority=3 wait=151 effective_priority=78.5
+t=154 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=154 RESERVATION_EXCLUDED task=13 worker=W3 reason=pending_reservations required_cpu=9 required_ram=10 snapshot=763 free_cpu=12 free_ram=16 reserved_cpu=9 reserved_ram=10
+t=154 RETRY_SCHEDULED task=13 reason=reservation_conflict eligible_at=156
+t=155 TASK 10 START on W3 (CPU=9, RAM=10)
+t=156 RESERVATION_CONFIRMED attempt=16 task=10 worker=W3 snapshot=769
+t=156 RESERVATION_RELEASED attempt=16 task=10 worker=W3 snapshot=769 reason=accounted_for_by_snapshot
+t=156 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=156 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=156 RETRY_STARTED task=13 priority=1 wait=148 effective_priority=75
+t=157 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=157 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=157 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=159
+t=158 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=159 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=159 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=159 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=159 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=161
+t=159 RETRY_STARTED task=6 priority=3 wait=157 effective_priority=81.5
+t=161 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=161 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=161 RETRY_STARTED task=13 priority=1 wait=153 effective_priority=77.5
+t=162 STATUS_INSUFFICIENT task=6 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=12 next=collect_responses
+t=162 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=162 RETRY_SCHEDULED task=6 reason=no_feasible_worker eligible_at=164
+t=163 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=163 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=163 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=6 required_cpu=9 required_ram=10 next=collect_responses
+t=164 TASK 10 COMPLETE on W3
+t=164 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=164 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=166
+t=164 RETRY_STARTED task=6 priority=3 wait=162 effective_priority=84
+t=166 STATUS_INSUFFICIENT task=6 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=166 STATUS_INSUFFICIENT task=6 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=166 STATUS_INSUFFICIENT task=6 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=166 RESERVATION_CREATED attempt=17 task=6 worker=W3 cpu=9 ram=12 snapshot=808
+t=166 RETRY_STARTED task=13 priority=1 wait=158 effective_priority=80
+t=167 TASK 6 START on W3 (CPU=9, RAM=12)
+t=168 RESERVATION_CONFIRMED attempt=17 task=6 worker=W3 snapshot=812
+t=168 RESERVATION_RELEASED attempt=17 task=6 worker=W3 snapshot=812 reason=accounted_for_by_snapshot
+t=169 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=169 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=169 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=169 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=169 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=171
+t=171 RETRY_STARTED task=13 priority=1 wait=163 effective_priority=82.5
+t=173 TASK 6 COMPLETE on W3
+t=173 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=173 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=173 STATUS_INSUFFICIENT task=13 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=9 required_ram=10 next=collect_responses
+t=173 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=173 RETRY_SCHEDULED task=13 reason=no_feasible_worker eligible_at=175
+t=175 RETRY_STARTED task=13 priority=1 wait=167 effective_priority=84.5
+t=177 STATUS_INSUFFICIENT task=13 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=10 next=collect_responses
+t=177 STATUS_INSUFFICIENT task=13 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=10 next=collect_responses
+t=177 STATUS_INSUFFICIENT task=13 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=10 next=collect_responses
+t=177 RESERVATION_CREATED attempt=18 task=13 worker=W3 cpu=9 ram=10 snapshot=838
+t=178 TASK 13 START on W3 (CPU=9, RAM=10)
+t=179 RESERVATION_CONFIRMED attempt=18 task=13 worker=W3 snapshot=841
+t=179 RESERVATION_RELEASED attempt=18 task=13 worker=W3 snapshot=841 reason=accounted_for_by_snapshot
+t=187 TASK 13 COMPLETE on W3

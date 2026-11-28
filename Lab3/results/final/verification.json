@@ -1,0 +1,11 @@
+{
+  "series": {
+    "A": 36,
+    "B": 20,
+    "C": 12
+  },
+  "cross_series_duplicates": 8,
+  "alpha_zero_matches": 4,
+  "stage2_control_matches": 12,
+  "repeat_matches": 3
+}
