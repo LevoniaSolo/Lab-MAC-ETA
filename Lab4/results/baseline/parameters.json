@@ -1,0 +1,187 @@
+{
+  "capacity": 5,
+  "parallel": 4,
+  "policy": "aging",
+  "alpha": 0.1,
+  "reservation": true,
+  "horizon": 120,
+  "workers": [
+    {
+      "id": "W1",
+      "cpu": 4,
+      "ram": 8
+    },
+    {
+      "id": "W2",
+      "cpu": 8,
+      "ram": 16
+    },
+    {
+      "id": "W3",
+      "cpu": 12,
+      "ram": 16
+    },
+    {
+      "id": "W4",
+      "cpu": 6,
+      "ram": 32
+    }
+  ],
+  "inputs": {
+    "worker_crash": [
+      {
+        "id": 1,
+        "cpu": 7,
+        "ram": 10,
+        "duration": 24,
+        "priority": 2,
+        "deadline": 54,
+        "arrival": 0
+      },
+      {
+        "id": 2,
+        "cpu": 7,
+        "ram": 10,
+        "duration": 8,
+        "priority": 3,
+        "deadline": 50,
+        "arrival": 12
+      },
+      {
+        "id": 3,
+        "cpu": 4,
+        "ram": 8,
+        "duration": 8,
+        "priority": 1,
+        "deadline": 52,
+        "arrival": 14
+      }
+    ],
+    "message_loss": [
+      {
+        "id": 1,
+        "cpu": 2,
+        "ram": 4,
+        "duration": 6,
+        "priority": 2,
+        "deadline": 36,
+        "arrival": 0
+      },
+      {
+        "id": 2,
+        "cpu": 4,
+        "ram": 8,
+        "duration": 8,
+        "priority": 3,
+        "deadline": 50,
+        "arrival": 12
+      },
+      {
+        "id": 3,
+        "cpu": 2,
+        "ram": 4,
+        "duration": 6,
+        "priority": 1,
+        "deadline": 52,
+        "arrival": 16
+      }
+    ],
+    "false_report": [
+      {
+        "id": 1,
+        "cpu": 7,
+        "ram": 10,
+        "duration": 26,
+        "priority": 2,
+        "deadline": 56,
+        "arrival": 0
+      },
+      {
+        "id": 2,
+        "cpu": 7,
+        "ram": 10,
+        "duration": 9,
+        "priority": 3,
+        "deadline": 49,
+        "arrival": 10
+      },
+      {
+        "id": 3,
+        "cpu": 7,
+        "ram": 10,
+        "duration": 8,
+        "priority": 2,
+        "deadline": 50,
+        "arrival": 12
+      },
+      {
+        "id": 4,
+        "cpu": 7,
+        "ram": 10,
+        "duration": 8,
+        "priority": 1,
+        "deadline": 52,
+        "arrival": 14
+      },
+      {
+        "id": 5,
+        "cpu": 4,
+        "ram": 8,
+        "duration": 7,
+        "priority": 3,
+        "deadline": 60,
+        "arrival": 23
+      }
+    ],
+    "message_duplication": [
+      {
+        "id": 1,
+        "cpu": 2,
+        "ram": 4,
+        "duration": 6,
+        "priority": 2,
+        "deadline": 36,
+        "arrival": 0
+      },
+      {
+        "id": 2,
+        "cpu": 4,
+        "ram": 8,
+        "duration": 8,
+        "priority": 3,
+        "deadline": 56,
+        "arrival": 18
+      }
+    ]
+  },
+  "fault_plans": {
+    "worker_crash": {
+      "kind": "worker_crash",
+      "worker": "W3",
+      "task_id": 1,
+      "crash_delay": 2,
+      "duplicate_type": "TASK_RESULT"
+    },
+    "message_loss": {
+      "kind": "message_loss",
+      "worker": "W3",
+      "task_id": 1,
+      "crash_delay": 2,
+      "duplicate_type": "TASK_RESULT"
+    },
+    "false_report": {
+      "kind": "false_report",
+      "worker": "W3",
+      "task_id": 1,
+      "crash_delay": 2,
+      "duplicate_type": "TASK_RESULT"
+    },
+    "message_duplication": {
+      "kind": "message_duplication",
+      "worker": "W3",
+      "task_id": 1,
+      "crash_delay": 2,
+      "duplicate_type": "TASK_RESULT"
+    }
+  }
+}

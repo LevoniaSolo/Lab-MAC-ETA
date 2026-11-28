@@ -1,0 +1,54 @@
+id,time,sender,receiver,type,task_id,payload
+1,0,G,C,NEW_TASK,1,{}
+2,1,C,W1,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 1}"
+3,1,C,W2,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 1}"
+4,1,C,W3,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 1}"
+5,1,C,W4,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 1}"
+6,2,W1,C,STATUS_RESPONSE,1,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+7,2,W2,C,STATUS_RESPONSE,1,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+8,2,W3,C,STATUS_RESPONSE,1,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+9,2,W4,C,STATUS_RESPONSE,1,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+10,3,C,W3,TASK_OFFER,1,{'attempt': 1}
+11,4,W3,C,TASK_ACCEPT,1,"{'attempt': 1, 'cpu': 12, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (1,), 'started_at': 4}"
+12,4,W3,C,TASK_START,1,{'attempt': 1}
+13,12,G,C,NEW_TASK,2,{}
+14,13,C,W1,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+15,13,C,W2,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+16,13,C,W3,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+17,13,C,W4,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+18,14,G,C,NEW_TASK,3,{}
+19,14,W1,C,STATUS_RESPONSE,2,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+20,14,W2,C,STATUS_RESPONSE,2,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+21,14,W4,C,STATUS_RESPONSE,2,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+22,15,C,W1,STATUS_REQUEST,3,"{'cpu': 4, 'ram': 8, 'duration': 8, 'round_id': 1}"
+23,16,W1,C,STATUS_RESPONSE,3,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+24,16,C,W2,STATUS_REQUEST,3,"{'cpu': 4, 'ram': 8, 'duration': 8, 'round_id': 1}"
+25,16,C,W3,STATUS_REQUEST,3,"{'cpu': 4, 'ram': 8, 'duration': 8, 'round_id': 1}"
+26,16,C,W4,STATUS_REQUEST,3,"{'cpu': 4, 'ram': 8, 'duration': 8, 'round_id': 1}"
+27,17,W2,C,STATUS_RESPONSE,3,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+28,17,W4,C,STATUS_RESPONSE,3,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+29,22,C,W2,TASK_OFFER,2,{'attempt': 2}
+30,23,W2,C,TASK_ACCEPT,2,"{'attempt': 2, 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (2,), 'started_at': 23}"
+31,23,W2,C,TASK_START,2,{'attempt': 2}
+32,25,C,W4,TASK_OFFER,3,{'attempt': 3}
+33,26,W4,C,TASK_ACCEPT,3,"{'attempt': 3, 'cpu': 6, 'ram': 32, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (3,), 'started_at': 26}"
+34,26,W4,C,TASK_START,3,{'attempt': 3}
+35,31,W2,C,TASK_COMPLETE,2,"{'attempt': 2, 'started_at': 23, 'finished_at': 31, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+36,32,C,W2,TASK_COMPLETE_ACK,2,{'attempt': 2}
+37,32,C,G,TASK_RESULT,2,"{'result': 'SUCCESS', 'worker': 'W2', 'finished_at': 31, 'attempt': 2}"
+38,34,W4,C,TASK_COMPLETE,3,"{'attempt': 3, 'started_at': 26, 'finished_at': 34, 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+39,35,C,W4,TASK_COMPLETE_ACK,3,{'attempt': 3}
+40,35,C,G,TASK_RESULT,3,"{'result': 'SUCCESS', 'worker': 'W4', 'finished_at': 34, 'attempt': 3}"
+41,48,C,W3,ATTEMPT_QUERY,1,"{'attempt': 1, 'probe_seq': 1}"
+42,59,C,W1,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 2}"
+43,59,C,W2,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 2}"
+44,59,C,W4,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 24, 'round_id': 2}"
+45,60,W1,C,STATUS_RESPONSE,1,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+46,60,W2,C,STATUS_RESPONSE,1,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+47,60,W4,C,STATUS_RESPONSE,1,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+48,61,C,W2,TASK_OFFER,1,{'attempt': 4}
+49,62,W2,C,TASK_ACCEPT,1,"{'attempt': 4, 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (4,), 'started_at': 62}"
+50,62,W2,C,TASK_START,1,{'attempt': 4}
+51,86,W2,C,TASK_COMPLETE,1,"{'attempt': 4, 'started_at': 62, 'finished_at': 86, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+52,87,C,W2,TASK_COMPLETE_ACK,1,{'attempt': 4}
+53,87,C,G,TASK_RESULT,1,"{'result': 'SUCCESS', 'worker': 'W2', 'finished_at': 86, 'attempt': 4}"

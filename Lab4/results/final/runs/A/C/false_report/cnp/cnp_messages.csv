@@ -1,0 +1,119 @@
+id,time,sender,receiver,type,task_id,payload
+1,0,G,C,NEW_TASK,1,{}
+2,1,C,W1,CFP,1,"{'cpu': 7, 'ram': 10, 'duration': 26, 'round_id': 1}"
+3,1,C,W2,CFP,1,"{'cpu': 7, 'ram': 10, 'duration': 26, 'round_id': 1}"
+4,1,C,W3,CFP,1,"{'cpu': 7, 'ram': 10, 'duration': 26, 'round_id': 1}"
+5,1,C,W4,CFP,1,"{'cpu': 7, 'ram': 10, 'duration': 26, 'round_id': 1}"
+6,2,W1,C,TASK_REJECT,1,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+7,2,W2,C,PROPOSAL,1,"{'load': 0.75, 'balance': 0.25, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+8,2,W3,C,PROPOSAL,1,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+9,2,W4,C,TASK_REJECT,1,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+10,3,C,W3,TASK_OFFER,1,{'attempt': 1}
+11,4,W3,C,TASK_ACCEPT,1,"{'attempt': 1, 'cpu': 12, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (1,), 'started_at': 4}"
+12,4,W3,C,TASK_START,1,{'attempt': 1}
+13,4,C,W2,PROPOSAL_REJECT,1,{}
+14,10,G,C,NEW_TASK,2,{}
+15,11,C,W1,CFP,2,"{'cpu': 7, 'ram': 10, 'duration': 9, 'round_id': 1}"
+16,11,C,W2,CFP,2,"{'cpu': 7, 'ram': 10, 'duration': 9, 'round_id': 1}"
+17,11,C,W3,CFP,2,"{'cpu': 7, 'ram': 10, 'duration': 9, 'round_id': 1}"
+18,11,C,W4,CFP,2,"{'cpu': 7, 'ram': 10, 'duration': 9, 'round_id': 1}"
+19,12,G,C,NEW_TASK,3,{}
+20,12,W1,C,TASK_REJECT,2,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+21,12,W2,C,PROPOSAL,2,"{'load': 0.75, 'balance': 0.25, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+22,12,W3,C,PROPOSAL,2,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 1}"
+23,12,W4,C,TASK_REJECT,2,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+24,14,G,C,NEW_TASK,4,{}
+25,14,C,W2,TASK_OFFER,2,{'attempt': 2}
+26,14,C,W1,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+27,14,C,W2,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+28,14,C,W3,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+29,14,C,W4,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+30,15,W2,C,TASK_ACCEPT,2,"{'attempt': 2, 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (2,), 'started_at': 15}"
+31,15,W2,C,TASK_START,2,{'attempt': 2}
+32,15,W1,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+33,15,W2,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (2,), 'round_id': 1}"
+34,15,W3,C,PROPOSAL,3,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 1}"
+35,15,W4,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+36,15,C,W1,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+37,15,C,W2,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+38,15,C,W3,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+39,15,C,W4,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 1}"
+40,16,W1,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+41,16,W2,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (2,), 'round_id': 1}"
+42,16,W3,C,PROPOSAL,4,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 1}"
+43,16,W4,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+44,19,C,W1,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+45,19,C,W2,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+46,19,C,W3,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+47,19,C,W4,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+48,19,C,W1,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+49,20,W1,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+50,20,W2,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (2,), 'round_id': 2}"
+51,20,W3,C,PROPOSAL,3,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 2}"
+52,20,W4,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+53,20,W1,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+54,20,C,W2,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+55,20,C,W3,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+56,20,C,W4,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 2}"
+57,21,W2,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (2,), 'round_id': 2}"
+58,21,W3,C,PROPOSAL,4,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 2}"
+59,21,W4,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 2}"
+60,23,G,C,NEW_TASK,5,{}
+61,23,C,W1,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+62,23,C,W2,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+63,23,C,W3,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+64,23,C,W4,CFP,3,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+65,24,W2,C,TASK_COMPLETE,2,"{'attempt': 2, 'started_at': 15, 'finished_at': 24, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+66,24,W1,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 3}"
+67,24,W2,C,PROPOSAL,3,"{'load': 0.75, 'balance': 0.25, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 3}"
+68,24,W3,C,PROPOSAL,3,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 3}"
+69,24,W4,C,TASK_REJECT,3,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 3}"
+70,24,C,W1,CFP,5,"{'cpu': 4, 'ram': 8, 'duration': 7, 'round_id': 1}"
+71,24,C,W2,CFP,5,"{'cpu': 4, 'ram': 8, 'duration': 7, 'round_id': 1}"
+72,24,C,W3,CFP,5,"{'cpu': 4, 'ram': 8, 'duration': 7, 'round_id': 1}"
+73,24,C,W4,CFP,5,"{'cpu': 4, 'ram': 8, 'duration': 7, 'round_id': 1}"
+74,25,W1,C,PROPOSAL,5,"{'load': 1.0, 'balance': 0.0, 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+75,25,W2,C,PROPOSAL,5,"{'load': 0.5, 'balance': 0.0, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+76,25,W3,C,PROPOSAL,5,"{'load': 0.41666666666666663, 'balance': 0.16666666666666663, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 1}"
+77,25,W4,C,PROPOSAL,5,"{'load': 0.4583333333333333, 'balance': 0.4166666666666667, 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 1}"
+78,25,C,W1,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+79,25,C,W2,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+80,25,C,W3,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+81,26,W1,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 3}"
+82,26,W2,C,PROPOSAL,4,"{'load': 0.75, 'balance': 0.25, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 3}"
+83,26,W3,C,PROPOSAL,4,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (1,), 'round_id': 3}"
+84,26,C,W4,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 3}"
+85,26,C,W2,TASK_COMPLETE_ACK,2,{'attempt': 2}
+86,27,W4,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 3}"
+87,27,C,G,TASK_RESULT,2,"{'result': 'SUCCESS', 'worker': 'W2', 'finished_at': 24, 'attempt': 2}"
+88,27,C,W2,TASK_OFFER,3,{'attempt': 3}
+89,28,W2,C,TASK_ACCEPT,3,"{'attempt': 3, 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (3,), 'started_at': 28}"
+90,28,W2,C,TASK_START,3,{'attempt': 3}
+91,29,C,W4,TASK_OFFER,5,{'attempt': 4}
+92,29,C,W1,PROPOSAL_REJECT,5,{}
+93,29,C,W2,PROPOSAL_REJECT,5,{}
+94,30,W3,C,TASK_COMPLETE,1,"{'attempt': 1, 'started_at': 4, 'finished_at': 30, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+95,30,W4,C,TASK_ACCEPT,5,"{'attempt': 4, 'cpu': 6, 'ram': 32, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (4,), 'started_at': 30}"
+96,30,W4,C,TASK_START,5,{'attempt': 4}
+97,30,C,W1,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 4}"
+98,30,C,W2,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 4}"
+99,30,C,W3,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 4}"
+100,30,C,W4,CFP,4,"{'cpu': 7, 'ram': 10, 'duration': 8, 'round_id': 4}"
+101,31,W1,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 4}"
+102,31,W2,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 8, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (3,), 'round_id': 4}"
+103,31,W3,C,PROPOSAL,4,"{'load': 0.6041666666666667, 'balance': 0.041666666666666685, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': (), 'round_id': 4}"
+104,31,W4,C,TASK_REJECT,4,"{'reason': 'insufficient_resources', 'cpu': 6, 'ram': 32, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (4,), 'round_id': 4}"
+105,31,C,W3,TASK_COMPLETE_ACK,1,{'attempt': 1}
+106,31,C,G,TASK_RESULT,1,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 30, 'attempt': 1}"
+107,32,C,W3,TASK_OFFER,4,{'attempt': 5}
+108,33,W3,C,TASK_ACCEPT,4,"{'attempt': 5, 'cpu': 12, 'ram': 16, 'cpu_used': 7, 'ram_used': 10, 'running_attempts': (5,), 'started_at': 33}"
+109,33,W3,C,TASK_START,4,{'attempt': 5}
+110,36,W2,C,TASK_COMPLETE,3,"{'attempt': 3, 'started_at': 28, 'finished_at': 36, 'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+111,37,W4,C,TASK_COMPLETE,5,"{'attempt': 4, 'started_at': 30, 'finished_at': 37, 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+112,37,C,W2,TASK_COMPLETE_ACK,3,{'attempt': 3}
+113,37,C,G,TASK_RESULT,3,"{'result': 'SUCCESS', 'worker': 'W2', 'finished_at': 36, 'attempt': 3}"
+114,38,C,W4,TASK_COMPLETE_ACK,5,{'attempt': 4}
+115,38,C,G,TASK_RESULT,5,"{'result': 'SUCCESS', 'worker': 'W4', 'finished_at': 37, 'attempt': 4}"
+116,41,W3,C,TASK_COMPLETE,4,"{'attempt': 5, 'started_at': 33, 'finished_at': 41, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+117,42,C,W3,TASK_COMPLETE_ACK,4,{'attempt': 5}
+118,42,C,G,TASK_RESULT,4,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 41, 'attempt': 5}"

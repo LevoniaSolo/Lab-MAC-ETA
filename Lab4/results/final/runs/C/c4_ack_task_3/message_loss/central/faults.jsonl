@@ -1,0 +1,1 @@
+{"kind": "ack_loss", "tick": 29, "agent": "W4", "task_id": 3, "message_id": 44, "before": {"id": 44, "sender": "C", "receiver": "W4", "type": "TASK_COMPLETE_ACK", "task_id": 3, "payload": {"attempt": 3}, "time": 28}, "after": {"delivered": false}}

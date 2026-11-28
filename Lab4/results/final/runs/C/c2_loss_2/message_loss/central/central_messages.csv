@@ -1,0 +1,48 @@
+id,time,sender,receiver,type,task_id,payload
+1,0,G,C,NEW_TASK,1,{}
+2,1,C,W1,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+3,1,C,W2,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+4,1,C,W3,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+5,1,C,W4,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+6,2,W1,C,STATUS_RESPONSE,1,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+7,2,W2,C,STATUS_RESPONSE,1,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+8,2,W3,C,STATUS_RESPONSE,1,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+9,2,W4,C,STATUS_RESPONSE,1,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+10,3,C,W3,TASK_OFFER,1,{'attempt': 1}
+11,4,W3,C,TASK_ACCEPT,1,"{'attempt': 1, 'cpu': 12, 'ram': 16, 'cpu_used': 2, 'ram_used': 4, 'running_attempts': (1,), 'started_at': 4}"
+12,4,W3,C,TASK_START,1,{'attempt': 1}
+13,10,W3,C,TASK_COMPLETE,1,"{'attempt': 1, 'started_at': 4, 'finished_at': 10, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+14,12,G,C,NEW_TASK,2,{}
+15,13,C,W1,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+16,13,C,W2,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+17,13,C,W3,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+18,13,C,W4,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+19,14,W1,C,STATUS_RESPONSE,2,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+20,14,W2,C,STATUS_RESPONSE,2,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+21,14,W3,C,STATUS_RESPONSE,2,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+22,14,W4,C,STATUS_RESPONSE,2,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+23,15,C,W3,TASK_OFFER,2,{'attempt': 2}
+24,16,G,C,NEW_TASK,3,{}
+25,16,W3,C,TASK_ACCEPT,2,"{'attempt': 2, 'cpu': 12, 'ram': 16, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (2,), 'started_at': 16}"
+26,16,W3,C,TASK_START,2,{'attempt': 2}
+27,17,C,W1,STATUS_REQUEST,3,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+28,17,C,W2,STATUS_REQUEST,3,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+29,18,W1,C,STATUS_RESPONSE,3,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+30,18,W2,C,STATUS_RESPONSE,3,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+31,18,C,W3,STATUS_REQUEST,3,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+32,18,C,W4,STATUS_REQUEST,3,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+33,19,W3,C,STATUS_RESPONSE,3,"{'cpu': 12, 'ram': 16, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (2,)}"
+34,19,W4,C,STATUS_RESPONSE,3,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+35,20,C,W4,TASK_OFFER,3,{'attempt': 3}
+36,21,W4,C,TASK_ACCEPT,3,"{'attempt': 3, 'cpu': 6, 'ram': 32, 'cpu_used': 2, 'ram_used': 4, 'running_attempts': (3,), 'started_at': 21}"
+37,21,W4,C,TASK_START,3,{'attempt': 3}
+38,21,W3,C,TASK_COMPLETE,1,"{'attempt': 1, 'started_at': 4, 'finished_at': 10, 'cpu': 12, 'ram': 16, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (2,)}"
+39,24,W3,C,TASK_COMPLETE,2,"{'attempt': 2, 'started_at': 16, 'finished_at': 24, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+40,25,C,W3,TASK_COMPLETE_ACK,2,{'attempt': 2}
+41,25,C,G,TASK_RESULT,2,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 24, 'attempt': 2}"
+42,27,W4,C,TASK_COMPLETE,3,"{'attempt': 3, 'started_at': 21, 'finished_at': 27, 'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+43,28,C,W4,TASK_COMPLETE_ACK,3,{'attempt': 3}
+44,28,C,G,TASK_RESULT,3,"{'result': 'SUCCESS', 'worker': 'W4', 'finished_at': 27, 'attempt': 3}"
+45,32,W3,C,TASK_COMPLETE,1,"{'attempt': 1, 'started_at': 4, 'finished_at': 10, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+46,33,C,W3,TASK_COMPLETE_ACK,1,{'attempt': 1}
+47,33,C,G,TASK_RESULT,1,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 10, 'attempt': 1}"

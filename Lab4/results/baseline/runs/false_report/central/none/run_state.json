@@ -1,0 +1,105 @@
+{
+  "stop_reason": "all_results_received",
+  "last_result_at": 44,
+  "coordinator_arrivals": {
+    "1": 1,
+    "2": 11,
+    "3": 13,
+    "4": 15,
+    "5": 24
+  },
+  "coordinator_accepts": {
+    "1": 5,
+    "2": 16,
+    "3": 29,
+    "5": 30,
+    "4": 35
+  },
+  "coordinator_completions": {
+    "2": [
+      25
+    ],
+    "1": [
+      31
+    ],
+    "3": [
+      37
+    ],
+    "5": [
+      37
+    ],
+    "4": [
+      43
+    ]
+  },
+  "start_ticks": {
+    "1": [
+      4
+    ],
+    "2": [
+      15
+    ],
+    "3": [
+      28
+    ],
+    "5": [
+      29
+    ],
+    "4": [
+      34
+    ]
+  },
+  "completion_ticks": {
+    "2": [
+      24
+    ],
+    "1": [
+      30
+    ],
+    "3": [
+      36
+    ],
+    "5": [
+      36
+    ],
+    "4": [
+      42
+    ]
+  },
+  "result_ticks": {
+    "2": [
+      27
+    ],
+    "1": [
+      32
+    ],
+    "3": [
+      38
+    ],
+    "5": [
+      38
+    ],
+    "4": [
+      44
+    ]
+  },
+  "lost_tasks": {},
+  "offline_workers": [],
+  "rounds": {},
+  "reservations": {},
+  "pending": [],
+  "coordinator_inbox": [],
+  "coordinator_outbox": [],
+  "in_transit": [],
+  "fault_plan": {
+    "kind": "none",
+    "worker": "W3",
+    "task_id": 1,
+    "crash_delay": 2,
+    "duplicate_type": "TASK_RESULT"
+  },
+  "horizon": 120,
+  "stop_tick": 44,
+  "tasks_without_result": [],
+  "unfinished_computations": []
+}

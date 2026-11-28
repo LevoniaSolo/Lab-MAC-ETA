@@ -1,0 +1,20 @@
+{
+  "series_counts": {
+    "A": 32,
+    "B": 12,
+    "C": 20
+  },
+  "verified_by_exported_traces": 64,
+  "stage1_byte_matches": {
+    "A": 32,
+    "B": 10
+  },
+  "single_loss_B_C2_matches": 2,
+  "checkpoint_119_verified": [],
+  "c1_stop_ticks": {
+    "C/c1_none/worker_crash/central": 35,
+    "C/c1_worker_crash/worker_crash/central": 113,
+    "C/c1_none/worker_crash/cnp": 35,
+    "C/c1_worker_crash/worker_crash/cnp": 113
+  }
+}

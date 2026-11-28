@@ -1,0 +1,35 @@
+t=001 TASK 1 ARRIVE
+t=001 ROUND_STARTED task=1 priority=2 wait=1 effective_priority=2.1
+t=002 CFP_REJECTED task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=9 required_ram=12 next=collect_responses
+t=002 CFP_REJECTED task=1 worker=W2 reason=insufficient_resources available_cpu=8 available_ram=16 required_cpu=9 required_ram=12 next=collect_responses
+t=002 CFP_REJECTED task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=9 required_ram=12 next=collect_responses
+t=003 RESERVATION_CREATED attempt=1 task=1 worker=W3 cpu=9 ram=12 snapshot=8
+t=004 TASK 1 START on W3 (CPU=9, RAM=12)
+t=005 RESERVATION_CONFIRMED attempt=1 task=1 worker=W3 snapshot=11
+t=005 RESERVATION_RELEASED attempt=1 task=1 worker=W3 snapshot=11 reason=accounted_for_by_snapshot
+t=013 TASK 2 ARRIVE
+t=013 ROUND_STARTED task=2 priority=3 wait=1 effective_priority=3.1
+t=014 CFP_REJECTED task=2 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=014 CFP_REJECTED task=2 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=7 required_ram=10 next=collect_responses
+t=014 CFP_REJECTED task=2 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=015 TASK 3 ARRIVE
+t=015 RESERVATION_CREATED attempt=2 task=2 worker=W2 cpu=7 ram=10 snapshot=20
+t=015 ROUND_STARTED task=3 priority=1 wait=1 effective_priority=1.1
+t=017 TASK 2 START on W2 (CPU=7, RAM=10)
+t=017 CFP_REJECTED task=3 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=4 required_ram=8 next=collect_responses
+t=017 CFP_REJECTED task=3 worker=W3 reason=insufficient_resources available_cpu=3 available_ram=4 required_cpu=4 required_ram=8 next=collect_responses
+t=018 RESERVATION_CONFIRMED attempt=2 task=2 worker=W2 snapshot=28
+t=018 RESERVATION_RELEASED attempt=2 task=2 worker=W2 snapshot=28 reason=accounted_for_by_snapshot
+t=019 RESERVATION_CREATED attempt=3 task=3 worker=W4 cpu=4 ram=8 snapshot=33
+t=020 TASK 3 START on W4 (CPU=4, RAM=8)
+t=021 RESERVATION_CONFIRMED attempt=3 task=3 worker=W4 snapshot=36
+t=021 RESERVATION_RELEASED attempt=3 task=3 worker=W4 snapshot=36 reason=accounted_for_by_snapshot
+t=025 TASK 2 COMPLETE on W2
+t=026 DELIVERY_ACK_SENT task=2 attempt=2 worker=W2
+t=027 DELIVERY_ACK_RECEIVED task=2 attempt=2 worker=W2
+t=028 TASK 1 COMPLETE on W3
+t=028 TASK 3 COMPLETE on W4
+t=029 DELIVERY_ACK_SENT task=1 attempt=1 worker=W3
+t=029 DELIVERY_ACK_SENT task=3 attempt=3 worker=W4
+t=030 DELIVERY_ACK_RECEIVED task=1 attempt=1 worker=W3
+t=030 DELIVERY_ACK_RECEIVED task=3 attempt=3 worker=W4

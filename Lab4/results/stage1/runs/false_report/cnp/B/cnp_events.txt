@@ -1,0 +1,99 @@
+t=001 TASK 1 ARRIVE
+t=001 ROUND_STARTED task=1 priority=2 wait=1 effective_priority=2.1
+t=002 CFP_REJECTED task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=002 CFP_REJECTED task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=003 RESERVATION_CREATED attempt=1 task=1 worker=W3 cpu=7 ram=10 snapshot=8
+t=004 TASK 1 START on W3 (CPU=7, RAM=10)
+t=005 RESERVATION_CONFIRMED attempt=1 task=1 worker=W3 snapshot=11
+t=005 RESERVATION_RELEASED attempt=1 task=1 worker=W3 snapshot=11 reason=accounted_for_by_snapshot
+t=011 TASK 2 ARRIVE
+t=011 ROUND_STARTED task=2 priority=3 wait=1 effective_priority=3.1
+t=012 CFP_REJECTED task=2 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=012 CFP_REJECTED task=2 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=012 CFP_REJECTED task=2 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=013 TASK 3 ARRIVE
+t=013 RESERVATION_CREATED attempt=2 task=2 worker=W3 cpu=7 ram=10 snapshot=22
+t=013 ROUND_STARTED task=3 priority=2 wait=1 effective_priority=2.1
+t=015 OFFER_REJECTED task=2 worker=W3 reason=resources_changed available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=send_rejection_to_coordinator
+t=015 CFP_REJECTED task=3 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=015 CFP_REJECTED task=3 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=015 TASK 4 ARRIVE
+t=015 ROUND_STARTED task=4 priority=1 wait=1 effective_priority=1.1
+t=016 CFP_REJECTED task=3 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=016 CFP_REJECTED task=4 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=016 CFP_REJECTED task=4 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=016 RESERVATION_RELEASED attempt=2 task=2 worker=W3 snapshot=30 reason=rejected
+t=016 RETRY_SCHEDULED task=2 worker=W3 reason=resources_changed eligible_at=18
+t=017 CFP_REJECTED task=4 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=017 RESERVATION_CREATED attempt=3 task=3 worker=W3 cpu=7 ram=10 snapshot=41
+t=018 OFFER_REJECTED task=3 worker=W3 reason=resources_changed available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=send_rejection_to_coordinator
+t=018 RESERVATION_EXCLUDED task=4 worker=W3 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=41 free_cpu=12 free_ram=16 reserved_cpu=7 reserved_ram=10
+t=018 RESERVATION_ALTERNATIVE task=4 worker=W2 instead_of=W3
+t=018 RESERVATION_CREATED attempt=4 task=4 worker=W2 cpu=7 ram=10 snapshot=40
+t=018 RETRY_STARTED task=2 priority=3 wait=8 effective_priority=3.8
+t=019 TASK 4 START on W2 (CPU=7, RAM=10)
+t=019 CFP_REJECTED task=2 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=019 RESERVATION_RELEASED attempt=3 task=3 worker=W3 snapshot=45 reason=rejected
+t=019 RETRY_SCHEDULED task=3 worker=W3 reason=resources_changed eligible_at=21
+t=020 CFP_REJECTED task=2 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=020 CFP_REJECTED task=2 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=020 CFP_REJECTED task=2 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=020 RESERVATION_CONFIRMED attempt=4 task=4 worker=W2 snapshot=50
+t=020 RESERVATION_RELEASED attempt=4 task=4 worker=W2 snapshot=50 reason=accounted_for_by_snapshot
+t=021 RESERVATION_CREATED attempt=5 task=2 worker=W3 cpu=7 ram=10 snapshot=57
+t=021 RETRY_STARTED task=3 priority=2 wait=9 effective_priority=2.9
+t=022 OFFER_REJECTED task=2 worker=W3 reason=resources_changed available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=send_rejection_to_coordinator
+t=022 CFP_REJECTED task=3 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=023 CFP_REJECTED task=3 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=023 CFP_REJECTED task=3 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=023 CFP_REJECTED task=3 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=023 RESERVATION_RELEASED attempt=5 task=2 worker=W3 snapshot=61 reason=rejected
+t=023 RETRY_SCHEDULED task=2 worker=W3 reason=resources_changed eligible_at=25
+t=024 TASK 5 ARRIVE
+t=024 RESERVATION_CREATED attempt=6 task=3 worker=W3 cpu=7 ram=10 snapshot=68
+t=024 ROUND_STARTED task=5 priority=3 wait=1 effective_priority=3.1
+t=025 OFFER_REJECTED task=3 worker=W3 reason=resources_changed available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=send_rejection_to_coordinator
+t=025 RETRY_STARTED task=2 priority=3 wait=15 effective_priority=4.5
+t=026 CFP_REJECTED task=5 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=4 required_ram=8 next=collect_responses
+t=026 CFP_REJECTED task=5 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=4 required_ram=8 next=collect_responses
+t=026 CFP_REJECTED task=2 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=026 RESERVATION_RELEASED attempt=6 task=3 worker=W3 snapshot=71 reason=rejected
+t=026 RETRY_SCHEDULED task=3 worker=W3 reason=resources_changed eligible_at=28
+t=027 TASK 4 COMPLETE on W2
+t=027 CFP_REJECTED task=2 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=7 required_ram=10 next=collect_responses
+t=027 CFP_REJECTED task=2 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=027 RESERVATION_CREATED attempt=7 task=5 worker=W3 cpu=4 ram=8 snapshot=79
+t=028 RETRY_STARTED task=3 priority=2 wait=16 effective_priority=3.6
+t=029 OFFER_REJECTED task=5 worker=W3 reason=resources_changed available_cpu=5 available_ram=6 required_cpu=4 required_ram=8 next=send_rejection_to_coordinator
+t=029 RESERVATION_EXCLUDED task=2 worker=W3 reason=pending_reservations required_cpu=7 required_ram=10 snapshot=87 free_cpu=12 free_ram=16 reserved_cpu=4 reserved_ram=8
+t=029 RESERVATION_ALTERNATIVE task=2 worker=W2 instead_of=W3
+t=029 RESERVATION_CREATED attempt=8 task=2 worker=W2 cpu=7 ram=10 snapshot=86
+t=030 TASK 1 COMPLETE on W3
+t=030 CFP_REJECTED task=3 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=030 RESERVATION_RELEASED attempt=7 task=5 worker=W3 snapshot=91 reason=rejected
+t=030 RETRY_SCHEDULED task=5 worker=W3 reason=resources_changed eligible_at=32
+t=031 CFP_REJECTED task=3 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=031 TASK 2 START on W2 (CPU=7, RAM=10)
+t=032 RESERVATION_CONFIRMED attempt=8 task=2 worker=W2 snapshot=105
+t=032 RESERVATION_RELEASED attempt=8 task=2 worker=W2 snapshot=105 reason=accounted_for_by_snapshot
+t=032 RESERVATION_EXCLUDED task=3 worker=W2 reason=newer_snapshot required_cpu=7 required_ram=10 snapshot=105 free_cpu=1 free_ram=6 reserved_cpu=0 reserved_ram=0
+t=032 RESERVATION_CREATED attempt=9 task=3 worker=W3 cpu=7 ram=10 snapshot=103
+t=032 RETRY_STARTED task=5 priority=3 wait=9 effective_priority=3.9
+t=033 TASK 3 START on W3 (CPU=7, RAM=10)
+t=034 CFP_REJECTED task=5 worker=W2 reason=insufficient_resources available_cpu=1 available_ram=6 required_cpu=4 required_ram=8 next=collect_responses
+t=034 CFP_REJECTED task=5 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=4 required_ram=8 next=collect_responses
+t=034 RESERVATION_CONFIRMED attempt=9 task=3 worker=W3 snapshot=109
+t=034 RESERVATION_RELEASED attempt=9 task=3 worker=W3 snapshot=109 reason=accounted_for_by_snapshot
+t=035 RESERVATION_CREATED attempt=10 task=5 worker=W3 cpu=4 ram=8 snapshot=118
+t=036 OFFER_REJECTED task=5 worker=W3 reason=resources_changed available_cpu=5 available_ram=6 required_cpu=4 required_ram=8 next=send_rejection_to_coordinator
+t=037 RESERVATION_RELEASED attempt=10 task=5 worker=W3 snapshot=121 reason=rejected
+t=037 RETRY_SCHEDULED task=5 worker=W3 reason=resources_changed eligible_at=39
+t=039 RETRY_STARTED task=5 priority=3 wait=16 effective_priority=4.6
+t=040 TASK 2 COMPLETE on W2
+t=040 CFP_REJECTED task=5 worker=W3 reason=insufficient_resources available_cpu=5 available_ram=6 required_cpu=4 required_ram=8 next=collect_responses
+t=041 TASK 3 COMPLETE on W3
+t=042 RESERVATION_CREATED attempt=11 task=5 worker=W3 cpu=4 ram=8 snapshot=133
+t=043 TASK 5 START on W3 (CPU=4, RAM=8)
+t=044 RESERVATION_CONFIRMED attempt=11 task=5 worker=W3 snapshot=138
+t=044 RESERVATION_RELEASED attempt=11 task=5 worker=W3 snapshot=138 reason=accounted_for_by_snapshot
+t=050 TASK 5 COMPLETE on W3

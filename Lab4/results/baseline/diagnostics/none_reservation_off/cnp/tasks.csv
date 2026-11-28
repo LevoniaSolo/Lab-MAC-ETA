@@ -1,0 +1,6 @@
+id,priority,cpu,ram,duration,arrival,deadline,worker,status,started_at,finished_at,wait,deadline_met,starts,completions,deliveries,physical_state,coordinator_state,coordinator_arrival_at,coordinator_accept_at,coordinator_completion_ticks,worker_start_ticks,worker_completion_ticks,client_delivery_ticks,lost_at
+1,2,7,10,26,0,56,W3,COMPLETED,4,30,4,True,1,1,1,completed,completion_processed,1,5,[31],[4],[30],[32],
+2,3,7,10,9,10,49,W2,COMPLETED,15,24,5,True,1,1,1,completed,completion_processed,11,16,[25],[15],[24],[27],
+3,2,7,10,8,12,50,W2,COMPLETED,28,36,16,True,1,1,1,completed,completion_processed,13,29,[37],[28],[36],[38],
+4,1,7,10,8,14,52,W3,COMPLETED,36,44,22,True,1,1,1,completed,completion_processed,15,37,[45],[36],[44],[46],
+5,3,4,8,7,23,60,W4,COMPLETED,29,36,6,True,1,1,1,completed,completion_processed,24,30,[37],[29],[36],[38],

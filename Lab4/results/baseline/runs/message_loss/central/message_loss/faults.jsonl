@@ -1,0 +1,1 @@
+{"kind": "message_loss", "tick": 11, "agent": "C", "task_id": 1, "message_id": 13, "before": {"id": 13, "sender": "W3", "receiver": "C", "type": "TASK_COMPLETE", "task_id": 1, "payload": {"finished_at": 10, "cpu": 12, "ram": 16, "cpu_used": 0, "ram_used": 0, "running_attempts": []}, "time": 10}, "after": {"delivered": false}}

@@ -1,0 +1,197 @@
+{
+  "stop_reason": "all_results_received",
+  "last_result_at": 29,
+  "coordinator_arrivals": {
+    "1": 1,
+    "2": 13,
+    "3": 17
+  },
+  "coordinator_accepts": {
+    "1": 5,
+    "2": 17,
+    "3": 22
+  },
+  "coordinator_completions": {
+    "1": [
+      22
+    ],
+    "2": [
+      25
+    ],
+    "3": [
+      28
+    ]
+  },
+  "start_ticks": {
+    "1": [
+      4
+    ],
+    "2": [
+      16
+    ],
+    "3": [
+      21
+    ]
+  },
+  "completion_ticks": {
+    "1": [
+      10
+    ],
+    "2": [
+      24
+    ],
+    "3": [
+      27
+    ]
+  },
+  "result_ticks": {
+    "1": [
+      23
+    ],
+    "2": [
+      26
+    ],
+    "3": [
+      29
+    ]
+  },
+  "lost_tasks": {},
+  "offline_workers": [],
+  "rounds": {},
+  "reservations": {},
+  "pending": [],
+  "coordinator_inbox": [],
+  "coordinator_outbox": [],
+  "in_transit": [],
+  "protection": {
+    "enabled": [
+      "recovery",
+      "reliable_delivery"
+    ],
+    "window": 9,
+    "delivery_interval": 11,
+    "metrics": {
+      "collection_timeouts": 0,
+      "offer_timeouts": 0,
+      "completion_timeouts": 0,
+      "probe_timeouts": 0,
+      "unavailability_suspicions": 0,
+      "confirmed_unavailable": 0,
+      "reassignments_after_failure": 0,
+      "delivery_acks_sent": 3,
+      "delivery_retransmissions": 1,
+      "delivery_limits_exhausted": 0,
+      "contradictory_reports": 0,
+      "suspicious_reports": 0,
+      "excluded_reports": 0,
+      "sanctions_applied": 0,
+      "ignored_duplicate_operations": 0,
+      "ignored_stale_attempt_messages": 0,
+      "recovered_tasks": 0,
+      "terminal_failed_tasks": 0,
+      "recovery_starts": 0,
+      "erroneous_repeat_starts": 0,
+      "physical_attempt_starts": 3,
+      "physical_attempt_completions": 3,
+      "logical_results": 3,
+      "result_message_deliveries": 3,
+      "last_transport_result_at": 29,
+      "open_assignments": 0,
+      "open_delivery_obligations": 0,
+      "detection_ticks": null,
+      "task_recovery_ticks": null,
+      "new_work_recovery_ticks": null
+    },
+    "assignments": [
+      {
+        "attempt": 1,
+        "task": 1,
+        "worker": "W3",
+        "phase": "completed",
+        "sent_at": 3,
+        "due": 30,
+        "started_at": 4,
+        "probe": null,
+        "probe_due": null,
+        "probes_answered": 0
+      },
+      {
+        "attempt": 2,
+        "task": 2,
+        "worker": "W3",
+        "phase": "completed",
+        "sent_at": 15,
+        "due": 44,
+        "started_at": 16,
+        "probe": null,
+        "probe_due": null,
+        "probes_answered": 0
+      },
+      {
+        "attempt": 3,
+        "task": 3,
+        "worker": "W4",
+        "phase": "completed",
+        "sent_at": 20,
+        "due": 47,
+        "started_at": 21,
+        "probe": null,
+        "probe_due": null,
+        "probes_answered": 0
+      }
+    ],
+    "current": {},
+    "failed": {},
+    "unavailable": {},
+    "sanction_until": {},
+    "round_counts": {
+      "1": 1,
+      "2": 1,
+      "3": 1
+    },
+    "executions": [
+      {
+        "attempt": 1,
+        "task": 1,
+        "worker": "W3",
+        "starts": [
+          4
+        ],
+        "finished_at": 10
+      },
+      {
+        "attempt": 2,
+        "task": 2,
+        "worker": "W3",
+        "starts": [
+          16
+        ],
+        "finished_at": 24
+      },
+      {
+        "attempt": 3,
+        "task": 3,
+        "worker": "W4",
+        "starts": [
+          21
+        ],
+        "finished_at": 27
+      }
+    ],
+    "delivery_pending": [],
+    "detection_by_worker": {},
+    "recovery_by_task": {},
+    "new_work_by_worker": {}
+  },
+  "fault_plan": {
+    "kind": "message_loss",
+    "worker": "W3",
+    "task_id": 1,
+    "crash_delay": 2,
+    "duplicate_type": "TASK_RESULT"
+  },
+  "horizon": 120,
+  "stop_tick": 29,
+  "tasks_without_result": [],
+  "unfinished_computations": []
+}

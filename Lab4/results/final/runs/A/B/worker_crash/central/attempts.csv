@@ -1,0 +1,2 @@
+attempt,task,worker,offer_tick,starts,completion_sends,result_sends,finished_at,coordinator_phase,crashed
+1,1,W3,3,[4],[],[],,,True

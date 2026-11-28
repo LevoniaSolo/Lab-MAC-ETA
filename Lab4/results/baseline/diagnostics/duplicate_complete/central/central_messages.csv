@@ -1,0 +1,30 @@
+id,time,sender,receiver,type,task_id,payload
+1,0,G,C,NEW_TASK,1,{}
+2,1,C,W1,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+3,1,C,W2,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+4,1,C,W3,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+5,1,C,W4,STATUS_REQUEST,1,"{'cpu': 2, 'ram': 4, 'duration': 6}"
+6,2,W1,C,STATUS_RESPONSE,1,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+7,2,W2,C,STATUS_RESPONSE,1,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+8,2,W3,C,STATUS_RESPONSE,1,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+9,2,W4,C,STATUS_RESPONSE,1,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+10,3,C,W3,TASK_OFFER,1,{'attempt': 1}
+11,4,W3,C,TASK_ACCEPT,1,"{'attempt': 1, 'cpu': 12, 'ram': 16, 'cpu_used': 2, 'ram_used': 4, 'running_attempts': (1,)}"
+12,4,W3,C,TASK_START,1,{}
+13,10,W3,C,TASK_COMPLETE,1,"{'finished_at': 10, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+14,11,C,G,TASK_RESULT,1,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 10}"
+15,12,C,G,TASK_RESULT,1,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 10}"
+16,18,G,C,NEW_TASK,2,{}
+17,19,C,W1,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+18,19,C,W2,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+19,19,C,W3,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+20,19,C,W4,STATUS_REQUEST,2,"{'cpu': 4, 'ram': 8, 'duration': 8}"
+21,20,W1,C,STATUS_RESPONSE,2,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+22,20,W2,C,STATUS_RESPONSE,2,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+23,20,W3,C,STATUS_RESPONSE,2,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+24,20,W4,C,STATUS_RESPONSE,2,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+25,21,C,W3,TASK_OFFER,2,{'attempt': 2}
+26,22,W3,C,TASK_ACCEPT,2,"{'attempt': 2, 'cpu': 12, 'ram': 16, 'cpu_used': 4, 'ram_used': 8, 'running_attempts': (2,)}"
+27,22,W3,C,TASK_START,2,{}
+28,30,W3,C,TASK_COMPLETE,2,"{'finished_at': 30, 'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0, 'running_attempts': ()}"
+29,31,C,G,TASK_RESULT,2,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 30}"

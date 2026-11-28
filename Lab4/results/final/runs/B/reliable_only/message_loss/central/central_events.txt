@@ -1,0 +1,28 @@
+t=001 TASK 1 ARRIVE
+t=001 ROUND_STARTED task=1 priority=2 wait=1 effective_priority=2.1
+t=003 RESERVATION_CREATED attempt=1 task=1 worker=W3 cpu=2 ram=4 snapshot=8
+t=004 TASK 1 START on W3 (CPU=2, RAM=4)
+t=005 RESERVATION_CONFIRMED attempt=1 task=1 worker=W3 snapshot=11
+t=005 RESERVATION_RELEASED attempt=1 task=1 worker=W3 snapshot=11 reason=accounted_for_by_snapshot
+t=010 TASK 1 COMPLETE on W3
+t=013 TASK 2 ARRIVE
+t=013 ROUND_STARTED task=2 priority=3 wait=1 effective_priority=3.1
+t=015 RESERVATION_CREATED attempt=2 task=2 worker=W3 cpu=4 ram=8 snapshot=21
+t=016 TASK 2 START on W3 (CPU=4, RAM=8)
+t=017 TASK 3 ARRIVE
+t=017 RESERVATION_CONFIRMED attempt=2 task=2 worker=W3 snapshot=25
+t=017 RESERVATION_RELEASED attempt=2 task=2 worker=W3 snapshot=25 reason=accounted_for_by_snapshot
+t=017 ROUND_STARTED task=3 priority=1 wait=1 effective_priority=1.1
+t=020 RESERVATION_CREATED attempt=3 task=3 worker=W4 cpu=2 ram=4 snapshot=34
+t=021 TASK 3 START on W4 (CPU=2, RAM=4)
+t=021 DELIVERY_RETRANSMIT task=1 attempt=1 worker=W3 retry=1
+t=022 RESERVATION_CONFIRMED attempt=3 task=3 worker=W4 snapshot=36
+t=022 RESERVATION_RELEASED attempt=3 task=3 worker=W4 snapshot=36 reason=accounted_for_by_snapshot
+t=022 DELIVERY_ACK_SENT task=1 attempt=1 worker=W3
+t=023 DELIVERY_ACK_RECEIVED task=1 attempt=1 worker=W3
+t=024 TASK 2 COMPLETE on W3
+t=025 DELIVERY_ACK_SENT task=2 attempt=2 worker=W3
+t=026 DELIVERY_ACK_RECEIVED task=2 attempt=2 worker=W3
+t=027 TASK 3 COMPLETE on W4
+t=028 DELIVERY_ACK_SENT task=3 attempt=3 worker=W4
+t=029 DELIVERY_ACK_RECEIVED task=3 attempt=3 worker=W4

@@ -1,0 +1,39 @@
+t=001 TASK 1 ARRIVE
+t=001 ROUND_STARTED task=1 priority=2 wait=1 effective_priority=2.1
+t=003 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=003 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=003 RESERVATION_CREATED attempt=1 task=1 worker=W3 cpu=7 ram=10 snapshot=8
+t=004 TASK 1 START on W3 (CPU=7, RAM=10)
+t=005 RESERVATION_CONFIRMED attempt=1 task=1 worker=W3 snapshot=11
+t=005 RESERVATION_RELEASED attempt=1 task=1 worker=W3 snapshot=11 reason=accounted_for_by_snapshot
+t=013 TASK 2 ARRIVE
+t=013 ROUND_STARTED task=2 priority=3 wait=1 effective_priority=3.1
+t=015 TASK 3 ARRIVE
+t=015 STATUS_INSUFFICIENT task=2 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=015 STATUS_INSUFFICIENT task=2 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=015 ROUND_STARTED task=3 priority=1 wait=1 effective_priority=1.1
+t=022 RECOVERY_TIMEOUT kind=collection task=2 missing=['W3'] due=22
+t=022 RESERVATION_CREATED attempt=2 task=2 worker=W2 cpu=7 ram=10 snapshot=27
+t=023 TASK 2 START on W2 (CPU=7, RAM=10)
+t=024 RESERVATION_CONFIRMED attempt=2 task=2 worker=W2 snapshot=30
+t=024 RESERVATION_RELEASED attempt=2 task=2 worker=W2 snapshot=30 reason=accounted_for_by_snapshot
+t=025 RECOVERY_TIMEOUT kind=collection task=3 missing=['W3'] due=25
+t=025 RESERVATION_EXCLUDED task=3 worker=W2 reason=newer_snapshot required_cpu=4 required_ram=8 snapshot=30 free_cpu=1 free_ram=6 reserved_cpu=0 reserved_ram=0
+t=025 RESERVATION_CREATED attempt=3 task=3 worker=W4 cpu=4 ram=8 snapshot=28
+t=026 TASK 3 START on W4 (CPU=4, RAM=8)
+t=027 RESERVATION_CONFIRMED attempt=3 task=3 worker=W4 snapshot=33
+t=027 RESERVATION_RELEASED attempt=3 task=3 worker=W4 snapshot=33 reason=accounted_for_by_snapshot
+t=031 TASK 2 COMPLETE on W2
+t=034 TASK 3 COMPLETE on W4
+t=037 RECOVERY_TIMEOUT kind=completion task=1 attempt=1 worker=W3 due=37
+t=046 RECOVERY_UNAVAILABLE task=1 attempt=1 worker=W3 basis=unanswered_probe_in_bounded_model
+t=046 RETRY_SCHEDULED task=1 worker=W3 reason=unavailable_after_probe eligible_at=48
+t=048 RETRY_STARTED task=1 priority=2 wait=48 effective_priority=6.8
+t=050 STATUS_INSUFFICIENT task=1 worker=W1 reason=insufficient_resources available_cpu=4 available_ram=8 required_cpu=7 required_ram=10 next=collect_responses
+t=050 STATUS_INSUFFICIENT task=1 worker=W4 reason=insufficient_resources available_cpu=6 available_ram=32 required_cpu=7 required_ram=10 next=collect_responses
+t=050 RESERVATION_CREATED attempt=4 task=1 worker=W2 cpu=7 ram=10 snapshot=44
+t=050 RECOVERY_REASSIGNED task=1 attempt=4 worker=W2
+t=051 TASK 1 START on W2 (CPU=7, RAM=10)
+t=052 RESERVATION_CONFIRMED attempt=4 task=1 worker=W2 snapshot=47
+t=052 RESERVATION_RELEASED attempt=4 task=1 worker=W2 snapshot=47 reason=accounted_for_by_snapshot
+t=075 TASK 1 COMPLETE on W2

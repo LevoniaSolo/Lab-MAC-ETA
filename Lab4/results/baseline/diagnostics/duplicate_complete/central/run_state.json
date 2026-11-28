@@ -1,0 +1,65 @@
+{
+  "stop_reason": "all_results_received",
+  "last_result_at": 32,
+  "coordinator_arrivals": {
+    "1": 1,
+    "2": 19
+  },
+  "coordinator_accepts": {
+    "1": 5,
+    "2": 23
+  },
+  "coordinator_completions": {
+    "1": [
+      11,
+      12
+    ],
+    "2": [
+      31
+    ]
+  },
+  "start_ticks": {
+    "1": [
+      4
+    ],
+    "2": [
+      22
+    ]
+  },
+  "completion_ticks": {
+    "1": [
+      10
+    ],
+    "2": [
+      30
+    ]
+  },
+  "result_ticks": {
+    "1": [
+      12,
+      13
+    ],
+    "2": [
+      32
+    ]
+  },
+  "lost_tasks": {},
+  "offline_workers": [],
+  "rounds": {},
+  "reservations": {},
+  "pending": [],
+  "coordinator_inbox": [],
+  "coordinator_outbox": [],
+  "in_transit": [],
+  "fault_plan": {
+    "kind": "message_duplication",
+    "worker": "W3",
+    "task_id": 1,
+    "crash_delay": 2,
+    "duplicate_type": "TASK_COMPLETE"
+  },
+  "horizon": 120,
+  "stop_tick": 32,
+  "tasks_without_result": [],
+  "unfinished_computations": []
+}

@@ -1,0 +1,201 @@
+id,time,sender,receiver,type,task_id,payload
+1,0,G,C,NEW_TASK,1,{}
+2,1,C,W1,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 26}"
+3,1,C,W2,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 26}"
+4,1,C,W3,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 26}"
+5,1,C,W4,STATUS_REQUEST,1,"{'cpu': 7, 'ram': 10, 'duration': 26}"
+6,2,W1,C,STATUS_RESPONSE,1,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+7,2,W2,C,STATUS_RESPONSE,1,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+8,2,W3,C,STATUS_RESPONSE,1,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+9,2,W4,C,STATUS_RESPONSE,1,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+10,3,C,W3,TASK_OFFER,1,{}
+11,4,W3,C,TASK_ACCEPT,1,{}
+12,4,W3,C,TASK_START,1,{}
+13,10,G,C,NEW_TASK,2,{}
+14,11,C,W1,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+15,11,C,W2,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+16,11,C,W3,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+17,11,C,W4,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+18,12,G,C,NEW_TASK,3,{}
+19,12,W1,C,STATUS_RESPONSE,2,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+20,12,W2,C,STATUS_RESPONSE,2,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+21,12,W3,C,STATUS_RESPONSE,2,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+22,12,W4,C,STATUS_RESPONSE,2,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+23,14,G,C,NEW_TASK,4,{}
+24,14,C,W3,TASK_OFFER,2,{}
+25,14,C,W1,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+26,14,C,W2,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+27,14,C,W3,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+28,14,C,W4,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+29,15,W3,C,TASK_REJECT,2,{'reason': 'resources_changed'}
+30,15,W1,C,STATUS_RESPONSE,3,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+31,15,W2,C,STATUS_RESPONSE,3,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+32,15,W3,C,STATUS_RESPONSE,3,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+33,15,W4,C,STATUS_RESPONSE,3,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+34,15,C,W1,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+35,15,C,W2,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+36,15,C,W3,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+37,15,C,W4,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+38,16,W1,C,STATUS_RESPONSE,4,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+39,16,W2,C,STATUS_RESPONSE,4,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+40,16,W3,C,STATUS_RESPONSE,4,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+41,16,W4,C,STATUS_RESPONSE,4,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+42,17,C,W3,TASK_OFFER,3,{}
+43,18,W3,C,TASK_REJECT,3,{'reason': 'resources_changed'}
+44,18,C,W3,TASK_OFFER,4,{}
+45,18,C,W1,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+46,18,C,W2,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+47,18,C,W3,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+48,18,C,W4,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+49,19,W3,C,TASK_REJECT,4,{'reason': 'resources_changed'}
+50,19,W1,C,STATUS_RESPONSE,2,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+51,19,W2,C,STATUS_RESPONSE,2,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+52,19,W3,C,STATUS_RESPONSE,2,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+53,19,W4,C,STATUS_RESPONSE,2,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+54,21,C,W3,TASK_OFFER,2,{}
+55,21,C,W1,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+56,21,C,W2,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+57,21,C,W3,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+58,21,C,W4,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+59,22,W3,C,TASK_REJECT,2,{'reason': 'resources_changed'}
+60,22,W1,C,STATUS_RESPONSE,3,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+61,22,W2,C,STATUS_RESPONSE,3,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+62,22,W3,C,STATUS_RESPONSE,3,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+63,22,W4,C,STATUS_RESPONSE,3,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+64,22,C,W1,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+65,22,C,W2,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+66,22,C,W3,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+67,22,C,W4,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+68,23,G,C,NEW_TASK,5,{}
+69,23,W1,C,STATUS_RESPONSE,4,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+70,23,W2,C,STATUS_RESPONSE,4,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+71,23,W3,C,STATUS_RESPONSE,4,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+72,23,W4,C,STATUS_RESPONSE,4,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+73,24,C,W3,TASK_OFFER,3,{}
+74,25,W3,C,TASK_REJECT,3,{'reason': 'resources_changed'}
+75,25,C,W1,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+76,25,C,W2,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+77,25,C,W3,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+78,25,C,W4,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+79,26,W1,C,STATUS_RESPONSE,5,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+80,26,W2,C,STATUS_RESPONSE,5,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+81,26,W3,C,STATUS_RESPONSE,5,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+82,26,W4,C,STATUS_RESPONSE,5,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+83,26,C,W3,TASK_OFFER,4,{}
+84,26,C,W1,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+85,26,C,W2,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+86,26,C,W3,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+87,27,W3,C,TASK_REJECT,4,{'reason': 'resources_changed'}
+88,27,W1,C,STATUS_RESPONSE,2,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+89,27,W2,C,STATUS_RESPONSE,2,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+90,27,W3,C,STATUS_RESPONSE,2,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+91,27,C,W4,STATUS_REQUEST,2,"{'cpu': 7, 'ram': 10, 'duration': 9}"
+92,28,W4,C,STATUS_RESPONSE,2,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+93,28,C,W3,TASK_OFFER,5,{}
+94,29,W3,C,TASK_REJECT,5,{'reason': 'resources_changed'}
+95,29,C,W1,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+96,29,C,W2,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+97,29,C,W3,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+98,29,C,W4,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+99,30,W3,C,TASK_COMPLETE,1,{'finished_at': 30}
+100,30,W1,C,STATUS_RESPONSE,3,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+101,30,W2,C,STATUS_RESPONSE,3,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+102,30,W3,C,STATUS_RESPONSE,3,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+103,30,W4,C,STATUS_RESPONSE,3,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+104,30,C,W3,TASK_OFFER,2,{}
+105,30,C,W1,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+106,30,C,W2,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+107,30,C,W3,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+108,31,W3,C,TASK_ACCEPT,2,{}
+109,31,W3,C,TASK_START,2,{}
+110,31,W1,C,STATUS_RESPONSE,4,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+111,31,W2,C,STATUS_RESPONSE,4,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+112,31,W3,C,STATUS_RESPONSE,4,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+113,31,C,W4,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+114,31,C,G,TASK_RESULT,1,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 30}"
+115,32,W4,C,STATUS_RESPONSE,4,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+116,33,C,W3,TASK_OFFER,3,{}
+117,33,C,W1,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+118,33,C,W2,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+119,34,W3,C,TASK_REJECT,3,{'reason': 'resources_changed'}
+120,34,W1,C,STATUS_RESPONSE,5,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+121,34,W2,C,STATUS_RESPONSE,5,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+122,34,C,W3,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+123,34,C,W4,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+124,34,C,W3,TASK_OFFER,4,{}
+125,35,W3,C,STATUS_RESPONSE,5,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+126,35,W4,C,STATUS_RESPONSE,5,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+127,35,W3,C,TASK_REJECT,4,{'reason': 'resources_changed'}
+128,36,C,W3,TASK_OFFER,5,{}
+129,37,W3,C,TASK_REJECT,5,{'reason': 'resources_changed'}
+130,37,C,W1,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+131,37,C,W2,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+132,37,C,W3,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+133,37,C,W4,STATUS_REQUEST,3,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+134,38,W1,C,STATUS_RESPONSE,3,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+135,38,W2,C,STATUS_RESPONSE,3,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+136,38,W3,C,STATUS_RESPONSE,3,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+137,38,W4,C,STATUS_RESPONSE,3,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+138,38,C,W1,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+139,38,C,W2,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+140,38,C,W3,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+141,38,C,W4,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+142,39,W1,C,STATUS_RESPONSE,4,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+143,39,W2,C,STATUS_RESPONSE,4,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+144,39,W3,C,STATUS_RESPONSE,4,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+145,39,W4,C,STATUS_RESPONSE,4,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+146,39,C,W3,TASK_OFFER,3,{}
+147,40,W3,C,TASK_COMPLETE,2,{'finished_at': 40}
+148,40,W3,C,TASK_ACCEPT,3,{}
+149,40,W3,C,TASK_START,3,{}
+150,40,C,W3,TASK_OFFER,4,{}
+151,41,W3,C,TASK_REJECT,4,{'reason': 'resources_changed'}
+152,41,C,W1,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+153,41,C,W2,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+154,41,C,W3,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+155,42,W1,C,STATUS_RESPONSE,5,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+156,42,W2,C,STATUS_RESPONSE,5,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+157,42,W3,C,STATUS_RESPONSE,5,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+158,42,C,W4,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+159,42,C,G,TASK_RESULT,2,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 40}"
+160,43,W4,C,STATUS_RESPONSE,5,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+161,44,C,W3,TASK_OFFER,5,{}
+162,44,C,W1,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+163,44,C,W2,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+164,44,C,W3,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+165,45,W3,C,TASK_REJECT,5,{'reason': 'resources_changed'}
+166,45,W1,C,STATUS_RESPONSE,4,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+167,45,W2,C,STATUS_RESPONSE,4,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+168,45,W3,C,STATUS_RESPONSE,4,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+169,45,C,W4,STATUS_REQUEST,4,"{'cpu': 7, 'ram': 10, 'duration': 8}"
+170,46,W4,C,STATUS_RESPONSE,4,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+171,47,C,W3,TASK_OFFER,4,{}
+172,48,W3,C,TASK_COMPLETE,3,{'finished_at': 48}
+173,48,W3,C,TASK_ACCEPT,4,{}
+174,48,W3,C,TASK_START,4,{}
+175,48,C,W1,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+176,48,C,W2,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+177,48,C,W3,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+178,48,C,W4,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+179,49,W1,C,STATUS_RESPONSE,5,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+180,49,W2,C,STATUS_RESPONSE,5,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+181,49,W3,C,STATUS_RESPONSE,5,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+182,49,W4,C,STATUS_RESPONSE,5,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+183,49,C,G,TASK_RESULT,3,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 48}"
+184,50,C,W3,TASK_OFFER,5,{}
+185,51,W3,C,TASK_REJECT,5,{'reason': 'resources_changed'}
+186,54,C,W1,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+187,54,C,W2,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+188,54,C,W3,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+189,54,C,W4,STATUS_REQUEST,5,"{'cpu': 4, 'ram': 8, 'duration': 7}"
+190,55,W1,C,STATUS_RESPONSE,5,"{'cpu': 4, 'ram': 8, 'cpu_used': 0, 'ram_used': 0}"
+191,55,W2,C,STATUS_RESPONSE,5,"{'cpu': 8, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+192,55,W3,C,STATUS_RESPONSE,5,"{'cpu': 12, 'ram': 16, 'cpu_used': 0, 'ram_used': 0}"
+193,55,W4,C,STATUS_RESPONSE,5,"{'cpu': 6, 'ram': 32, 'cpu_used': 0, 'ram_used': 0}"
+194,56,W3,C,TASK_COMPLETE,4,{'finished_at': 56}
+195,56,C,W3,TASK_OFFER,5,{}
+196,57,W3,C,TASK_ACCEPT,5,{}
+197,57,W3,C,TASK_START,5,{}
+198,57,C,G,TASK_RESULT,4,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 56}"
+199,64,W3,C,TASK_COMPLETE,5,{'finished_at': 64}
+200,65,C,G,TASK_RESULT,5,"{'result': 'SUCCESS', 'worker': 'W3', 'finished_at': 64}"

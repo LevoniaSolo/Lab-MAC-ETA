@@ -1,0 +1,9 @@
+scenario,protocol,K,P,horizon,messages_A,messages_D,messages_delta,messages_delta_pct,makespan_A,makespan_D,makespan_delta,acks
+worker_crash,central,5,4,120,42,45,3,7.1429,30,31,1,3
+worker_crash,cnp,5,4,120,44,47,3,6.8182,30,31,1,3
+message_loss,central,5,4,120,42,45,3,7.1429,29,29,0,3
+message_loss,cnp,5,4,120,51,54,3,5.8824,29,29,0,3
+false_report,central,5,4,120,110,115,5,4.5455,44,43,-1,5
+false_report,cnp,5,4,120,113,118,5,4.4248,45,43,-2,5
+message_duplication,central,5,4,120,28,30,2,7.1429,32,32,0,2
+message_duplication,cnp,5,4,120,34,36,2,5.8824,32,32,0,2

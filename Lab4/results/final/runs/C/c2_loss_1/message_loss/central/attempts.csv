@@ -1,0 +1,4 @@
+attempt,task,worker,offer_tick,starts,completion_sends,result_sends,finished_at,coordinator_phase,crashed
+1,1,W3,3,[4],"[10, 21]",[22],10,completed,False
+2,2,W3,15,[16],[24],[25],24,completed,False
+3,3,W4,20,[21],[27],[28],27,completed,False
